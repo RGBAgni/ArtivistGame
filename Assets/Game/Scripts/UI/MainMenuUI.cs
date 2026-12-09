@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Game.UI
 {
@@ -11,7 +12,7 @@ namespace Game.UI
         [SerializeField] private GameObject archivePanel;
         [SerializeField] private GameObject gameSelectionPanel;
 
-        // Sets the initial panel visibility
+        // Sets the initial main menu panel visibility
         private void Start()
         {
             mainMenuPanel.SetActive(true);
@@ -75,6 +76,18 @@ namespace Game.UI
         {
             gameSelectionPanel.SetActive(false);
             mainMenuPanel.SetActive(true);
+        }
+        
+        // Triggers Damnatio Memoriae game scene
+        public void LoadDamnatioMemoriae()
+        {
+            SceneManager.LoadScene("DamnatioMemoriae");
+        } 
+        
+        // Triggers Cop Radio game scene
+        public void LoadCopRadio()
+        {
+            SceneManager.LoadScene("CopRadio");
         }
 
         // Exits the game
