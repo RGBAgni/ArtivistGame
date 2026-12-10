@@ -1,9 +1,10 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Game.Minigames.DamnatioMemoriae
 {
-    // Defines memory card behaviour
+    // Defines memory card attributes and behaviour
     public class MemoryCard : MonoBehaviour, IInteractable
     {
         [SerializeField] private Image cardImage;
@@ -11,21 +12,28 @@ namespace Game.Minigames.DamnatioMemoriae
         [SerializeField] private Sprite backSprite;
         [SerializeField] private int cardID;
 
+        // Allows other classes to read CardID but not modify 
+        public int CardID => cardID;
+        
         // Allows other classes to read the proeprty but not write
         public bool IsFlipped { get; private set; }
+        
+        // MemoryCard selection event / subscriber method
+        // Notifies the subscriber class (in this case a class in DamnatioMemoriae script of the same name) of a card selection
+        // Action<MemoryCard> : a delegate. Action signals a card has been clicked, and <MemoryCard> specifies which card
+        // CardClicked : event name reference
+        public event Action<MemoryCard> CardClicked;
 
+        // Sets the beginning card state to 'hidden'
         private void Start()
         {
             HideCard();
         }
 
-        // Handles interactions with cards
+        // Tells event subscribers the card has been clicked in order to determine if it can be flipped
         public void Interact()
         {
-            if (IsFlipped)
-                HideCard();
-            else
-                RevealCard();
+            CardClicked?.Invoke(this);
         }
 
         // Reveals the card
