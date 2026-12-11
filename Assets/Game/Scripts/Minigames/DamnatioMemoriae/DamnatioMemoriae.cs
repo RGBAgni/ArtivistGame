@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 namespace Game.Minigames.DamnatioMemoriae
@@ -6,6 +7,16 @@ namespace Game.Minigames.DamnatioMemoriae
     {
         // Stores references for each MemoryCard instance
         [SerializeField] private MemoryCard[] cards;
+        
+        // Variables storing a pair of selected cards
+        // Will be used to restrict selection to 2 cards
+        private MemoryCard firstCard;
+        private MemoryCard secondCard;
+        
+        // Variables which will track checking and matching progresses
+        private bool isChecking;
+        private int matchedPairs;
+        
         private void Start()
         {
             StartGame();
@@ -26,7 +37,61 @@ namespace Game.Minigames.DamnatioMemoriae
         // Event handler method; responds to card selection
         private void OnCardClicked(MemoryCard card)
         {
+            // Invalid selection prevention
+            // If a pair of cards is being checked, this prevents further cards from being flipped
+            // Or if a card is already flipped, the method returns
+            // || is 'or'
+            if (isChecking || card.IsFlipped)
+                return;
+
+            // If a card selection is valid, its reference is stored in firstCard, and if that's full, it's stored in secondCard. Thus the coroutine to check for a match is started
             card.RevealCard();
+
+            if (firstCard == null)
+            {
+                firstCard = card;
+            }
+            else
+            {
+                secondCard = card;
+                StartCoroutine(CheckMatch());
+            }
+        }
+        
+        // A coroutine ✨ checks if the selected pair of cards hold matching ID's
+        private IEnumerator CheckMatch()
+        {
+            // While this condition is running, no other cards can be selected
+            isChecking = true;
+
+            // Checks if CardID's match
+            // == operator for 2 equal values
+            if (firstCard.CardID == secondCard.CardID)
+            {
+                // If they match, the number of matchedPairs is increased by 1
+                // ++ : operator to increase a value by +1
+                matchedPairs++;
+            }
+            
+            else
+            {
+                // If there's no match, the coroutine continues showing the cards for 1 second and flips them over again
+                yield return new WaitForSeconds(1f);
+
+                firstCard.HideCard();
+                secondCard.HideCard();
+            }
+
+            // Clears the selected card references to make way for the next pair 
+            firstCard = null;
+            secondCard = null;
+            isChecking = false;
+
+            // If all the cards were matched into pairs, the game is completed. cards.Length-the amount of cards (8), /2 = 4 pairs
+            if (matchedPairs == cards.Length / 2)
+            {
+                CompleteGame();
+            }
         }
 
         public void CompleteGame()
