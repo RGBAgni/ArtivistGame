@@ -1,4 +1,6 @@
+using UnityEngine.SceneManagement;
 using System.Collections;
+using Core.ContentInventory;
 using UnityEngine;
 
 namespace Game.Minigames.DamnatioMemoriae
@@ -7,6 +9,9 @@ namespace Game.Minigames.DamnatioMemoriae
     {
         // Stores references for each MemoryCard instance
         [SerializeField] private MemoryCard[] cards;
+        
+        // The reward (will have to make it dynamic later on)
+        [SerializeField] private ArchiveItem reward;
         
         // Variables storing a pair of selected cards
         // Will be used to restrict selection to 2 cards
@@ -94,9 +99,20 @@ namespace Game.Minigames.DamnatioMemoriae
             }
         }
 
+        // Sends the reward to be stored in ArchiveInventory when fulfilling the winning cndition
         public void CompleteGame()
         {
+            ArchiveInventory.AddItem(reward);
+            
             Debug.Log("DamnatioMemoriae game completed");
+            
+            Debug.Log("Reward unlocked: " + reward.Title );
+        }
+        
+        // Returns to main menu scene. Will eventually move it to IMinigame, Gamemanager or StateMachine script so all minigames cal call from it?
+        public void ReturnToMainMenu()
+        {
+            SceneManager.LoadScene("MainMenu");
         }
     }
 }

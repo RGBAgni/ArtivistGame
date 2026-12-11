@@ -1000,7 +1000,7 @@ GameObject:
   - component: {fileID: 545141542}
   - component: {fileID: 545141541}
   m_Layer: 5
-  m_Name: NoContentMessage
+  m_Name: ArchiveText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1023,7 +1023,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 303.2, y: 50}
+  m_SizeDelta: {x: 700, y: 350}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &545141541
 MonoBehaviour:
@@ -1045,7 +1045,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: no content available yet :(
+  m_text: archive text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1653,13 +1653,14 @@ GameObject:
   - component: {fileID: 778828453}
   - component: {fileID: 778828455}
   - component: {fileID: 778828454}
+  - component: {fileID: 778828456}
   m_Layer: 5
   m_Name: ArchivePanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &778828453
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1721,6 +1722,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 778828452}
   m_CullTransparentMesh: 1
+--- !u!114 &778828456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 778828452}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5eb73e81cfca4f1c9975dc702974604c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Game.UI.ArchiveUI
+  archiveText: {fileID: 545141541}
 --- !u!1 &840824398
 GameObject:
   m_ObjectHideFlags: 0
