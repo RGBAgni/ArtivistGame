@@ -805,10 +805,10 @@ MonoBehaviour:
   - {fileID: 1745494697}
   - {fileID: 148049213}
   reward:
-    title: Book
+    title: DamnatioAward
     artist: Author
     description: Description
-    url: fkdgjhdfokm
+    url: LinkyLink
 --- !u!4 &1095444547
 Transform:
   m_ObjectHideFlags: 0
