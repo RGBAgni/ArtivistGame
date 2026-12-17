@@ -1,6 +1,6 @@
 using UnityEngine;
 using TMPro;
-using Core.ContentInventory;
+using Core.Inventory;
 
 namespace Game.UI
 {

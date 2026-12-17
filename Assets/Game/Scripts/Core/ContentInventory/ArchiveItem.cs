@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Core.ContentInventory
+namespace Core.Inventory
 {
     // Structure of information contained in each archival reward piece
     // Serializable is an attribute that allows to input data (e.g. one archival piece contents) through inspector. This will have to change later through connection to a database.

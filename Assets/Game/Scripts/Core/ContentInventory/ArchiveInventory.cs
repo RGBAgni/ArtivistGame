@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Core.ContentInventory
+namespace Core.Inventory
 {
     // Array to store the unlocked rewards throughout the session
     // Static class cannot be instantiated- it's like a resource to be drawn from

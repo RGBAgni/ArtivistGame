@@ -1,6 +1,6 @@
 using UnityEngine.SceneManagement;
 using System.Collections;
-using Core.ContentInventory;
+using Core.Inventory;
 using UnityEngine;
 
 namespace Game.Minigames.DamnatioMemoriae
